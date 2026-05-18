@@ -1,4 +1,5 @@
 from fastapi import FastAPI, Query, Path, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from typing import Annotated
 app = FastAPI() 
@@ -35,6 +36,13 @@ inv_productos = [
         "cantidad": 120
     }
 ]
+app.add_middleware(
+    CORSMiddleware, allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 class matrimonio(BaseModel):
     esposo:str = Field(min_length=2, description="Esposo a casar")
     esposa:str = Field(min_length=2, description="Esposo a casar")
@@ -96,12 +104,12 @@ def buscar_id(id_producto: Annotated[int, Path(gt=0, description="Id producto")]
                     }
     raise HTTPException(status_code= 404, detail="id de producto no encontrado")   
 
-@app.post("/boda/")
+@app.post("/boda")
 def reg_boda(boda:matrimonio):
     if boda.amor == True:
         return {
             "amor": boda.amor,
-            "Mensaje": f"{boda.esposo} ama a {boda.esposa}"
+            "Mensaje": f"{boda.esposo} ama a {boda.esposa} se van a casar"
         }
     else:
         return{

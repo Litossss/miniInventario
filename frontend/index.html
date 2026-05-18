@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Inventario</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="inventario"></div>
+    <h1>Mini Inventario</h1>
+
+    <button id="btnCargar">Cargar productos</button>
+
+    <h2>Lista de productos</h2>
+
+    <table> <!--etiqueta para crear una tabla -->
+        <!-- cabeza de tabla, es el titulo de las columnas -->
+        <thead>
+            <!-- se divide coom una lista -->
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+            </tr>
+        </thead>
+        <!-- aca se le asigna una id para identificarla en el js-->
+        <tbody id="tablaProductos">
+
+        </tbody>
+    </table>
+    <!-- =================================================== -->
+
+    <h2>Buscar Producto por Nombre</h2>
+    <form id="buscProdNombre">
+        <label for="producto">Nombre Producto</label>
+        <input type="text" id="nombreProducto" name="producto" required>
+        <br>
+        <button id="btnBuscar" type="submit">Enviar</button>
+        <br>
+    </form>
+    <table>
+        <!-- cabeza de tabla, es el titulo de las columnas -->
+        <thead>
+            <!-- se divide coom una lista -->
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+            </tr>
+        </thead>
+        <!-- aca se le asigna una id para identificarla en el js-->
+        <tbody id="prodEncontrado">
+
+        </tbody>
+    </table> <!--etiqueta para crear una tabla -->
+
+
+    <!-- =================================================== -->
+    <!-- Eliminar Producto -->
+    <h2>Eliminar Producto</h2>
+    <form id="eliminarFormulario">
+        <label for="idProducto">Id Producto:</label>
+        <input type="text" id="inputIdProd" name="idProduct" required>
+        <button type="submit" id=>Enviar</button>
+
+
+    </form>
+    <table>
+        <!-- cabeza de tabla, es el titulo de las columnas -->
+        <thead>
+            <!-- se divide coom una lista -->
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+            </tr>
+        </thead>
+        <!-- aca se le asigna una id para identificarla en el js-->
+        <tbody id="prodEliminado">
+
+        </tbody>
+    </table> <!--etiqueta para crear una tabla -->
+
+
+
+
+    <!-- =================================================== -->
+    <!-- AgregarProducto -->
+
+    <h2>Añadir Producto</h2>
+    <form id="agregarProducto">
+        <label for="nombreProd">Nombre Producto</label>
+        <input type="text" id="nombreProd" name="nombreProd" required>
+        <br>
+        <label for="nombreProd">Precio</label>
+        <input type="number" id="precioProd" name="precioProd" required>
+        <br>
+        <label for="nombreProd">Cantidad</label>
+        <input type="number" id="cantidadProd" name="cantidadProd" required>
+        <button type="submit" id="btnAgregarProd">añadir producto</button>
+    </form>
+    <p id="respuestaJS"></p>
+
+    <!-- =================================================== -->
+    <!-- actualizar producto -->
+    <h2>Actualizar Producto</h2>
+    <form id="actuFormulario">
+        <label for="idProctoActu">Id Producto</label>
+        <input type="number" id="prodIDActu" required>
+        <br>
+        <label for="nombreProdActu">Nombre Producto</label>
+        <input type="text" id="nombreProdActu" name="nombreProd" required>
+        <br>
+        <label for="precioProd">Precio</label>
+        <input type="number" id="precioProdActu" name="precioProd" required>
+        <br>
+        <label for="nombreProd">Cantidad</label>
+        <input type="number" id="cantidadProdActu" name="cantidadProd" required>
+        <br>
+        <button type="submit" id="btnAgregarProd">añadir producto</button>
+    </form>
+    <p id="productoActualizadoMS"></p>
+    <!-- =================================================== -->
+
+    <h2>Formulario boda</h2>
+    <form id="bodaFormulario">
+        <label for="esposo">Esposo: </label>
+        <input type="text" id="nombreEsposo" name="esposo" required>
+        <br>
+
+        <label for="esposo">Esposa: </label>
+        <input type="text" id="nombreEsposa" name="esposa" required>
+        <br>
+
+        <label for="amor">¿Se aman?</label>
+        <input type="checkbox" id="amor" name="amor">
+        <br>
+        <button type="submit">enviar</button>
+    </form>
+    <h3>Respuesta de la API:</h3>
+    <p id="respuestaBoda"></p>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
