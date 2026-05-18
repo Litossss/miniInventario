@@ -4,148 +4,287 @@
 <head>
     <meta charset="UTF-8">
     <title>Mini Inventario</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
-<body>
-    <div class="inventario"></div>
-    <h1>Mini Inventario</h1>
+<body class="bg-light">
 
-    <button id="btnCargar">Cargar productos</button>
+    <div class="container py-4">
 
-    <h2>Lista de productos</h2>
+        <h1 class="text-center mb-4">Mini Inventario</h1>
 
-    <table> <!--etiqueta para crear una tabla -->
-        <!-- cabeza de tabla, es el titulo de las columnas -->
-        <thead>
-            <!-- se divide coom una lista -->
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Precio</th>
-                <th>Cantidad</th>
-            </tr>
-        </thead>
-        <!-- aca se le asigna una id para identificarla en el js-->
-        <tbody id="tablaProductos">
+        <!-- Menú de navegación -->
+        <ul class="nav nav-tabs justify-content-center mb-4" id="menuInventario" role="tablist">
 
-        </tbody>
-    </table>
-    <!-- =================================================== -->
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="tab-listar" data-bs-toggle="tab" data-bs-target="#listar"
+                    type="button" role="tab">
+                    Listar
+                </button>
+            </li>
 
-    <h2>Buscar Producto por Nombre</h2>
-    <form id="buscProdNombre">
-        <label for="producto">Nombre Producto</label>
-        <input type="text" id="nombreProducto" name="producto" required>
-        <br>
-        <button id="btnBuscar" type="submit">Enviar</button>
-        <br>
-    </form>
-    <table>
-        <!-- cabeza de tabla, es el titulo de las columnas -->
-        <thead>
-            <!-- se divide coom una lista -->
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Precio</th>
-                <th>Cantidad</th>
-            </tr>
-        </thead>
-        <!-- aca se le asigna una id para identificarla en el js-->
-        <tbody id="prodEncontrado">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-buscar" data-bs-toggle="tab" data-bs-target="#buscar"
+                    type="button" role="tab">
+                    Buscar
+                </button>
+            </li>
 
-        </tbody>
-    </table> <!--etiqueta para crear una tabla -->
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-agregar" data-bs-toggle="tab" data-bs-target="#agregar"
+                    type="button" role="tab">
+                    Agregar
+                </button>
+            </li>
 
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-actualizar" data-bs-toggle="tab" data-bs-target="#actualizar"
+                    type="button" role="tab">
+                    Actualizar
+                </button>
+            </li>
 
-    <!-- =================================================== -->
-    <!-- Eliminar Producto -->
-    <h2>Eliminar Producto</h2>
-    <form id="eliminarFormulario">
-        <label for="idProducto">Id Producto:</label>
-        <input type="text" id="inputIdProd" name="idProduct" required>
-        <button type="submit" id=>Enviar</button>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-eliminar" data-bs-toggle="tab" data-bs-target="#eliminar"
+                    type="button" role="tab">
+                    Eliminar
+                </button>
+            </li>
 
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tab-boda" data-bs-toggle="tab" data-bs-target="#boda"
+                    type="button" role="tab">
+                    Boda
+                </button>
+            </li>
 
-    </form>
-    <table>
-        <!-- cabeza de tabla, es el titulo de las columnas -->
-        <thead>
-            <!-- se divide coom una lista -->
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Precio</th>
-                <th>Cantidad</th>
-            </tr>
-        </thead>
-        <!-- aca se le asigna una id para identificarla en el js-->
-        <tbody id="prodEliminado">
+        </ul>
 
-        </tbody>
-    </table> <!--etiqueta para crear una tabla -->
+        <!-- Contenido de cada opción -->
+        <div class="tab-content">
 
+            <!-- LISTAR PRODUCTOS -->
+            <section class="tab-pane fade show active" id="listar" role="tabpanel">
 
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h2 class="card-title mb-3">Lista de productos</h2>
 
+                        <button id="btnCargar" class="btn btn-primary mb-3">
+                            Cargar productos
+                        </button>
 
-    <!-- =================================================== -->
-    <!-- AgregarProducto -->
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered align-middle">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Precio</th>
+                                        <th>Cantidad</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaProductos"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
 
-    <h2>Añadir Producto</h2>
-    <form id="agregarProducto">
-        <label for="nombreProd">Nombre Producto</label>
-        <input type="text" id="nombreProd" name="nombreProd" required>
-        <br>
-        <label for="nombreProd">Precio</label>
-        <input type="number" id="precioProd" name="precioProd" required>
-        <br>
-        <label for="nombreProd">Cantidad</label>
-        <input type="number" id="cantidadProd" name="cantidadProd" required>
-        <button type="submit" id="btnAgregarProd">añadir producto</button>
-    </form>
-    <p id="respuestaJS"></p>
+            </section>
 
-    <!-- =================================================== -->
-    <!-- actualizar producto -->
-    <h2>Actualizar Producto</h2>
-    <form id="actuFormulario">
-        <label for="idProctoActu">Id Producto</label>
-        <input type="number" id="prodIDActu" required>
-        <br>
-        <label for="nombreProdActu">Nombre Producto</label>
-        <input type="text" id="nombreProdActu" name="nombreProd" required>
-        <br>
-        <label for="precioProd">Precio</label>
-        <input type="number" id="precioProdActu" name="precioProd" required>
-        <br>
-        <label for="nombreProd">Cantidad</label>
-        <input type="number" id="cantidadProdActu" name="cantidadProd" required>
-        <br>
-        <button type="submit" id="btnAgregarProd">añadir producto</button>
-    </form>
-    <p id="productoActualizadoMS"></p>
-    <!-- =================================================== -->
+            <!-- BUSCAR PRODUCTO -->
+            <section class="tab-pane fade" id="buscar" role="tabpanel">
 
-    <h2>Formulario boda</h2>
-    <form id="bodaFormulario">
-        <label for="esposo">Esposo: </label>
-        <input type="text" id="nombreEsposo" name="esposo" required>
-        <br>
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h2 class="card-title mb-3">Buscar Producto por Nombre</h2>
 
-        <label for="esposo">Esposa: </label>
-        <input type="text" id="nombreEsposa" name="esposa" required>
-        <br>
+                        <form id="buscProdNombre" class="mb-4">
+                            <div class="mb-3">
+                                <label for="nombreProducto" class="form-label">Nombre Producto</label>
+                                <input type="text" id="nombreProducto" name="producto" class="form-control" required>
+                            </div>
 
-        <label for="amor">¿Se aman?</label>
-        <input type="checkbox" id="amor" name="amor">
-        <br>
-        <button type="submit">enviar</button>
-    </form>
-    <h3>Respuesta de la API:</h3>
-    <p id="respuestaBoda"></p>
+                            <button id="btnBuscar" class="btn btn-success" type="submit">
+                                Buscar
+                            </button>
+                        </form>
 
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered align-middle">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Precio</th>
+                                        <th>Cantidad</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="prodEncontrado"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
 
+            </section>
+
+            <!-- AGREGAR PRODUCTO -->
+            <section class="tab-pane fade" id="agregar" role="tabpanel">
+
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h2 class="card-title mb-3">Añadir Producto</h2>
+
+                        <form id="agregarProducto">
+                            <div class="mb-3">
+                                <label for="nombreProd" class="form-label">Nombre Producto</label>
+                                <input type="text" id="nombreProd" name="nombreProd" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="precioProd" class="form-label">Precio</label>
+                                <input type="number" id="precioProd" name="precioProd" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="cantidadProd" class="form-label">Cantidad</label>
+                                <input type="number" id="cantidadProd" name="cantidadProd" class="form-control" required>
+                            </div>
+
+                            <button type="submit" id="btnAgregarProd" class="btn btn-primary">
+                                Añadir producto
+                            </button>
+                        </form>
+
+                        <p id="respuestaJS" class="alert alert-info mt-3 mb-0"></p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ACTUALIZAR PRODUCTO -->
+            <section class="tab-pane fade" id="actualizar" role="tabpanel">
+
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h2 class="card-title mb-3">Actualizar Producto</h2>
+
+                        <form id="actuFormulario">
+                            <div class="mb-3">
+                                <label for="prodIDActu" class="form-label">ID Producto</label>
+                                <input type="number" id="prodIDActu" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="nombreProdActu" class="form-label">Nuevo nombre</label>
+                                <input type="text" id="nombreProdActu" name="nombreProd" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="precioProdActu" class="form-label">Nuevo precio</label>
+                                <input type="number" id="precioProdActu" name="precioProd" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="cantidadProdActu" class="form-label">Nueva cantidad</label>
+                                <input type="number" id="cantidadProdActu" name="cantidadProd" class="form-control" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-warning">
+                                Actualizar producto
+                            </button>
+                        </form>
+
+                        <p id="productoActualizadoMS" class="alert alert-info mt-3 mb-0"></p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ELIMINAR PRODUCTO -->
+            <section class="tab-pane fade" id="eliminar" role="tabpanel">
+
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h2 class="card-title mb-3">Eliminar Producto</h2>
+
+                        <form id="eliminarFormulario" class="mb-4">
+                            <div class="mb-3">
+                                <label for="inputIdProd" class="form-label">ID Producto</label>
+                                <input type="number" id="inputIdProd" name="idProduct" class="form-control" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-danger">
+                                Eliminar
+                            </button>
+                        </form>
+
+                        <h5>Producto eliminado:</h5>
+
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered align-middle">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Precio</th>
+                                        <th>Cantidad</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="prodEliminado"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- FORMULARIO BODA -->
+            <section class="tab-pane fade" id="boda" role="tabpanel">
+
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h2 class="card-title mb-3">Formulario boda</h2>
+
+                        <form id="bodaFormulario">
+                            <div class="mb-3">
+                                <label for="nombreEsposo" class="form-label">Esposo</label>
+                                <input type="text" id="nombreEsposo" name="esposo" class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="nombreEsposa" class="form-label">Esposa</label>
+                                <input type="text" id="nombreEsposa" name="esposa" class="form-control" required>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input type="checkbox" id="amor" name="amor" class="form-check-input">
+                                <label for="amor" class="form-check-label">¿Se aman?</label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">
+                                Enviar
+                            </button>
+                        </form>
+
+                        <h3 class="mt-4">Respuesta de la API:</h3>
+                        <p id="respuestaBoda" class="alert alert-info"></p>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Tu JS -->
     <script src="script.js"></script>
 </body>
 
